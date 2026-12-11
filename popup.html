@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AntiFingerprint</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <h1>AntiFingerprint</h1>
+      <label class="switch-row" for="enabled">
+        <span>Protection</span>
+        <input id="enabled" type="checkbox" role="switch">
+      </label>
+      <p id="site">Current site</p>
+      <button id="toggle-site" type="button">Toggle for this site</button>
+      <label for="user-agent">User-Agent override</label>
+      <textarea id="user-agent" rows="3" placeholder="Leave blank to use the browser's default"></textarea>
+      <fieldset>
+        <legend>Device profile</legend>
+        <label for="platform">Platform</label>
+        <select id="platform">
+          <option value="Win32">Windows</option>
+          <option value="MacIntel">macOS</option>
+          <option value="Linux x86_64">Linux</option>
+        </select>
+        <div class="field-row">
+          <label>CPU cores<input id="cores" type="number" min="1" max="32"></label>
+          <label>Memory (GB)<input id="memory" type="number" min="1" max="64"></label>
+        </div>
+        <div class="field-row">
+          <label>Screen width<input id="screen-width" type="number" min="800" max="7680"></label>
+          <label>Screen height<input id="screen-height" type="number" min="600" max="4320"></label>
+        </div>
+        <button id="randomize" type="button">Randomize device details</button>
+      </fieldset>
+      <button id="save" type="button">Save and apply</button>
+      <p id="status" role="status" aria-live="polite"></p>
+      <small>Reload pages after changing settings. UA Client Hints may still reveal browser details.</small>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
