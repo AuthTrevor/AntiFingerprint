@@ -29,8 +29,34 @@ const defaultProfile = {
   colorDepth: 24
 };
 
+const sessionTimeZones = [
+  "UTC",
+  "America/Chicago",
+  "America/Denver",
+  "America/Los_Angeles",
+  "America/New_York",
+  "Europe/Berlin",
+  "Europe/London",
+  "Asia/Tokyo",
+  "Australia/Sydney"
+];
+
 function randomItem(values) {
   return values[Math.floor(Math.random() * values.length)];
+}
+
+async function getSessionTimeZone() {
+  const sessionStorage = storage.session;
+  if (!sessionStorage) {
+    throw new Error("This browser does not support extension session storage.");
+  }
+
+  const { sessionTimeZone } = await sessionStorage.get("sessionTimeZone");
+  if (sessionTimeZone) return sessionTimeZone;
+
+  const timeZone = randomItem(sessionTimeZones);
+  await sessionStorage.set({ sessionTimeZone: timeZone });
+  return timeZone;
 }
 
 async function init() {
@@ -42,12 +68,8 @@ async function init() {
   enabledInput.checked = globalEnabled;
   userAgentInput.value = settings.userAgent ?? "";
   try {
-    const { timeZone, error } = await browserApi.runtime.sendMessage({
-      type: "get-session-time-zone"
-    });
-    timeZoneText.textContent = error
-      ? "Session timezone unavailable"
-      : `Session timezone: ${timeZone}`;
+    const timeZone = await getSessionTimeZone();
+    timeZoneText.textContent = `Session timezone: ${timeZone}`;
   } catch (error) {
     timeZoneText.textContent = `Session timezone unavailable: ${error.message}`;
   }

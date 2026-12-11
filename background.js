@@ -331,13 +331,6 @@ async function updateUserAgentRule() {
 }
 
 api.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message?.type === "get-session-time-zone") {
-    getSessionTimeZone()
-      .then((timeZone) => sendResponse({ timeZone }))
-      .catch((error) => sendResponse({ error: String(error) }));
-    return true;
-  }
-
   if (message?.type !== "apply-profile" || !sender.tab?.id) return;
 
   applyProfileToTab(sender.tab.id, message.profile ?? {})
