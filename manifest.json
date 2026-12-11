@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AntiFingerprint",
   "version": "1.0.0",
-  "description": "Reduces browser fingerprinting from user-agent and device information.",
+  "description": "Customize your User-Agent, device profile, and session timezone.",
   "permissions": [
     "storage",
     "scripting",
