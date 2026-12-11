@@ -4,6 +4,7 @@ const browserApi = globalThis.browser ?? globalThis.chrome;
 const storage = browserApi.storage;
 const enabledInput = document.querySelector("#enabled");
 const siteText = document.querySelector("#site");
+const timeZoneText = document.querySelector("#session-time-zone");
 const toggleSiteButton = document.querySelector("#toggle-site");
 const userAgentInput = document.querySelector("#user-agent");
 const platformInput = document.querySelector("#platform");
@@ -40,6 +41,16 @@ async function init() {
   domainOverrides = settings.domainOverrides ?? {};
   enabledInput.checked = globalEnabled;
   userAgentInput.value = settings.userAgent ?? "";
+  try {
+    const { timeZone, error } = await browserApi.runtime.sendMessage({
+      type: "get-session-time-zone"
+    });
+    timeZoneText.textContent = error
+      ? "Session timezone unavailable"
+      : `Session timezone: ${timeZone}`;
+  } catch (error) {
+    timeZoneText.textContent = `Session timezone unavailable: ${error.message}`;
+  }
   const profile = { ...defaultProfile, ...settings.profile };
   platformInput.value = profile.platform;
   coresInput.value = profile.cores;

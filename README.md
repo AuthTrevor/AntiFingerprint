@@ -11,7 +11,10 @@ device profile with chosen platform, CPU core count, memory, and screen size.
 ## Features
 
 - Overrides the User-Agent request header and `navigator.userAgent`
+- Aligns Chromium's low-entropy User-Agent Client Hints with a custom Chromium UA
 - Overrides selected platform, CPU, memory, and screen properties
+- Randomizes a timezone once per browser session for `Intl.DateTimeFormat` and
+  common `Date` getters
 - Randomizes a profile on demand and keeps it stable until changed
 - Allows global protection and per-origin overrides
 
@@ -34,5 +37,8 @@ Reload a page after changing the protection setting. Per-origin settings apply
 to the page origin (scheme, host, and port).
 
 The extension cannot change the computer's actual hardware or network identity.
-Sites may still see User-Agent Client Hints and other browser signals, and
-inconsistent settings can reduce compatibility or make a profile more unique.
+Timezone and Client Hints overrides are partial: browser internals, other
+fingerprinting APIs, and network information can still expose details. The
+timezone override does not change the operating system's timezone. These
+settings do not provide anonymity or change your IP address. Inconsistent
+settings can reduce compatibility or make a profile more unique.

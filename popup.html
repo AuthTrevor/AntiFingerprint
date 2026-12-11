@@ -14,6 +14,7 @@
         <input id="enabled" type="checkbox" role="switch">
       </label>
       <p id="site">Current site</p>
+      <p id="session-time-zone">Session timezone: loading…</p>
       <button id="toggle-site" type="button">Toggle for this site</button>
       <label for="user-agent">User-Agent override</label>
       <textarea id="user-agent" rows="3" placeholder="Leave blank to use the browser's default"></textarea>
@@ -37,7 +38,7 @@
       </fieldset>
       <button id="save" type="button">Save and apply</button>
       <p id="status" role="status" aria-live="polite"></p>
-      <small>Reload pages after changing settings. UA Client Hints may still reveal browser details.</small>
+      <small>Reload pages after changing settings. These overrides are partial and do not provide anonymity.</small>
     </main>
     <script src="popup.js"></script>
   </body>

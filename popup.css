@@ -90,7 +90,8 @@ legend {
   font-size: 12px;
 }
 
-#site {
+#site,
+#session-time-zone {
   margin: 0;
   color: #d1d5db;
   overflow-wrap: anywhere;
