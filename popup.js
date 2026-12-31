@@ -13,10 +13,20 @@ const memoryInput = document.querySelector("#memory");
 const screenWidthInput = document.querySelector("#screen-width");
 const screenHeightInput = document.querySelector("#screen-height");
 const statusText = document.querySelector("#status");
+const openOptionsButton = document.querySelector("#open-options");
 
 let currentOrigin = null;
 let domainOverrides = {};
 let globalEnabled = true;
+let currentProfile;
+
+openOptionsButton.addEventListener("click", async () => {
+  try {
+    await browserApi.runtime.openOptionsPage();
+  } catch (error) {
+    statusText.textContent = `Could not open options: ${error.message}`;
+  }
+});
 
 const defaultProfile = {
   platform: "Win32",
@@ -74,6 +84,7 @@ async function init() {
     timeZoneText.textContent = `Session timezone unavailable: ${error.message}`;
   }
   const profile = { ...defaultProfile, ...settings.profile };
+  currentProfile = profile;
   platformInput.value = profile.platform;
   coresInput.value = profile.cores;
   memoryInput.value = profile.memory;
@@ -159,6 +170,7 @@ document.querySelector("#save").addEventListener("click", async () => {
   }
 
   const profile = {
+    ...currentProfile,
     ...defaultProfile,
     platform: platformInput.value,
     ...values,
