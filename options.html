@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AntiFingerprint Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Browser profile options</h1>
+        <p>These settings affect JavaScript-visible browser properties only. Reload open pages after saving.</p>
+      </header>
+      <form id="options-form">
+        <section>
+          <h2>Software and operating system</h2>
+          <div class="field-grid">
+            <label>Software type
+              <select id="software-type">
+                <option value="">Use browser default</option>
+                <option value="Chrome">Chrome</option>
+                <option value="Edge">Microsoft Edge</option>
+                <option value="Firefox">Firefox</option>
+                <option value="Safari">Safari</option>
+              </select>
+            </label>
+            <label>Browser version (full)
+              <input id="browser-version" type="text" maxlength="32" placeholder="e.g. 131.0.6778.86">
+            </label>
+            <label>Operating system
+              <select id="os-family">
+                <option value="">Use browser default</option>
+                <option value="Windows">Windows</option>
+                <option value="macOS">macOS</option>
+                <option value="Linux">Linux</option>
+                <option value="Android">Android</option>
+                <option value="iOS">iOS</option>
+              </select>
+            </label>
+            <label>Operating system version (full)
+              <input id="os-version" type="text" maxlength="64" placeholder="e.g. 10.0.0">
+            </label>
+            <label>Hardware type
+              <select id="hardware-type">
+                <option value="">Use browser default</option>
+                <option value="Desktop">Desktop</option>
+                <option value="Mobile">Mobile</option>
+                <option value="Tablet">Tablet</option>
+              </select>
+            </label>
+            <label>Hardware architecture
+              <select id="architecture">
+                <option value="">Use browser default</option>
+                <option value="x86">x86</option>
+                <option value="arm">ARM</option>
+              </select>
+            </label>
+            <label>Architecture bitness
+              <select id="bitness">
+                <option value="">Use browser default</option>
+                <option value="32">32-bit</option>
+                <option value="64">64-bit</option>
+              </select>
+            </label>
+            <label>Layout engine
+              <input id="layout-engine" type="text" maxlength="64" placeholder="e.g. Blink, WebKit, Gecko">
+            </label>
+          </div>
+          <label>User-Agent override
+            <textarea id="user-agent" rows="3" maxlength="512" placeholder="Leave blank to use the browser default"></textarea>
+          </label>
+          <small>If software type, full browser version, and operating system are set, a matching User-Agent is generated when this field is blank. A custom User-Agent takes precedence.</small>
+        </section>
+
+        <section>
+          <h2>Navigator and display</h2>
+          <div class="field-grid">
+            <label>Navigator platform
+              <select id="platform">
+                <option value="">Use browser default</option>
+                <option value="Win32">Win32</option>
+                <option value="MacIntel">MacIntel</option>
+                <option value="Linux x86_64">Linux x86_64</option>
+                <option value="Linux armv8l">Linux armv8l</option>
+                <option value="Android">Android</option>
+                <option value="iPhone">iPhone</option>
+                <option value="iPad">iPad</option>
+              </select>
+            </label>
+            <label>Navigator vendor
+              <input id="vendor" type="text" maxlength="128" placeholder="e.g. Google Inc.">
+            </label>
+            <label>Maximum touch points
+              <input id="touch-points" type="number" min="0" max="20" step="1">
+            </label>
+            <label>Device pixel ratio
+              <input id="device-pixel-ratio" type="number" min="0.25" max="8" step="0.25" placeholder="Use browser default">
+            </label>
+            <label>Configured languages
+              <input id="languages" type="text" maxlength="256" placeholder="e.g. en-US, en">
+            </label>
+            <label>Timezone (sets browser GMT offset)
+              <select id="time-zone">
+                <option value="UTC">UTC</option>
+                <option value="America/Chicago">America/Chicago</option>
+                <option value="America/Denver">America/Denver</option>
+                <option value="America/Los_Angeles">America/Los_Angeles</option>
+                <option value="America/New_York">America/New_York</option>
+                <option value="Europe/Berlin">Europe/Berlin</option>
+                <option value="Europe/London">Europe/London</option>
+                <option value="Asia/Tokyo">Asia/Tokyo</option>
+                <option value="Australia/Sydney">Australia/Sydney</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <h2>Graphics</h2>
+          <div class="field-grid">
+            <label>WebGL vendor
+              <input id="webgl-vendor" type="text" maxlength="128" placeholder="Leave blank to use browser default">
+            </label>
+            <label>WebGL renderer
+              <input id="webgl-renderer" type="text" maxlength="256" placeholder="Leave blank to use browser default">
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <h2>Optional browser-wide proxy</h2>
+          <label class="check-row" for="proxy-enabled">
+            <span>Use this proxy for browser traffic</span>
+            <input id="proxy-enabled" type="checkbox">
+          </label>
+          <div class="field-grid">
+            <label>Proxy protocol
+              <select id="proxy-protocol">
+                <option value="http">HTTP proxy (HTTP and HTTPS sites)</option>
+                <option value="https">HTTPS proxy transport</option>
+                <option value="socks5">SOCKS5</option>
+              </select>
+            </label>
+            <label>Proxy host
+              <input id="proxy-host" type="text" maxlength="255" placeholder="proxy.example.com">
+            </label>
+            <label>Proxy port
+              <input id="proxy-port" type="number" min="1" max="65535" step="1" placeholder="8080">
+            </label>
+            <label>Bypass list
+              <input id="proxy-bypass" type="text" maxlength="2048" placeholder="localhost, 127.0.0.1, ::1">
+            </label>
+            <label>Proxy username (optional)
+              <input id="proxy-username" type="text" maxlength="256" autocomplete="off">
+            </label>
+            <label>Proxy password (optional)
+              <input id="proxy-password" type="password" maxlength="512" autocomplete="new-password">
+            </label>
+          </div>
+          <small>Proxy routing is browser-wide, including pages where AntiFingerprint protection is off. Credentials are stored in this extension’s local browser storage (not encrypted by the extension) and supplied only for authentication challenges from the configured proxy. Disabling the proxy restores the proxy setting that was active before AntiFingerprint took control.</small>
+          <small id="proxy-compatibility"></small>
+        </section>
+
+        <aside>
+          ECMAScript does not expose a single “version” value that scripts can read. The JavaScript engine and its feature support cannot be changed independently of the browser. Hardware type is reflected through available touch and User-Agent Client Hints properties; browser APIs may still reveal inconsistencies.
+        </aside>
+        <button type="submit">Save options</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
