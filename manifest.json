@@ -1,12 +1,18 @@
 {
   "manifest_version": 3,
   "name": "AntiFingerprint",
-  "version": "1.0.0",
-  "description": "Customize your User-Agent, device profile, and session timezone.",
+  "version": "1.0.5",
+  "description": "Customize your Javascript (what a websites sees) to resist fingerprinting.",
   "permissions": [
     "storage",
     "scripting",
-    "declarativeNetRequest"
+    "declarativeNetRequest",
+    "proxy"
+  ],
+  "optional_permissions": [
+    "webRequest",
+    "webRequestAuthProvider",
+    "webRequestBlocking"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -14,6 +20,10 @@
   "action": {
     "default_title": "AntiFingerprint",
     "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
   },
   "background": {
     "service_worker": "background.js"
