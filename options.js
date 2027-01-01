@@ -221,3 +221,4 @@ document.querySelector("#options-form").addEventListener("submit", async (event)
 
 init().catch((error) => {
   statusText.textContent = `Could not load options: ${error.message}`;
++});
